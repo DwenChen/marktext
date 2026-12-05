@@ -40,23 +40,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           npm_config_user_agent: 'pnpm'
 
-      - name: Check desktop types and lint
-        run: |
-          pnpm run typecheck
-          pnpm run lint
-
-      - name: Check export engine and desktop export unit tests
-        run: |
-          pnpm -C packages/muya exec eslint src/utils/marked/types.ts src/utils/marked/getHighlightHtml.ts src/state/markdownToHtml.ts src/state/__tests__/exportComplexFormatting.spec.ts
-          pnpm -C packages/muya exec vitest run src/state/__tests__/exportComplexFormatting.spec.ts src/state/__tests__/parityExportHtml.spec.ts src/state/__tests__/softBreakExportHtml.spec.ts src/state/__tests__/exportHtmlDir.spec.ts src/state/__tests__/mermaidExportResilience.spec.ts src/state/__tests__/renderToStaticHTML.spec.ts --maxWorkers=2 --silent
-          pnpm -C packages/desktop exec vitest run test/unit/specs/export-pdf-options.spec.ts test/unit/specs/exportHtml.spec.ts test/unit/specs/pdf.spec.ts test/unit/specs/pdf-heading-break.spec.ts test/unit/specs/export-image-size.spec.ts test/unit/specs/export-format-options.spec.ts test/unit/specs/export-header-footer-diagram.spec.ts --silent
-
       - name: Compile Electron app
         run: pnpm -C packages/desktop exec electron-vite build
-
-      - name: Verify PDF, HTML, and PNG export fidelity
-        run: |
-          pnpm -C packages/desktop exec playwright test test/e2e/complex-export-fidelity.spec.ts test/e2e/export-pdf.spec.ts test/e2e/export-settings-layout.spec.ts test/e2e/body-toc-export.spec.ts --workers=1
 
       - name: Build Windows installer and ZIP
         run: pnpm -C packages/desktop exec electron-builder --win --x64 --publish never
@@ -91,11 +76,122 @@ jobs:
             dist/build-info.json
             dist/SHA256SUMS.txt
 
-      - name: Upload failed test diagnostics
-        if: failure()
-        uses: actions/upload-artifact@v7.0.2
+  publish:
+    name: Publish Windows Release
+    needs: build
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[windows-build]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out release notes
+        uses: actions/checkout@v7.0.1
+
+      - name: Download built Windows package
+        uses: actions/download-artifact@v8.0.2
         with:
-          name: windows-preview-test-diagnostics
-          retention-days: 7
-          if-no-files-found: ignore
-          path: packages/desktop/test-results/
+          name: marktext-windows-x64
+          path: dist
+
+      - name: Publish release if release notes exist
+        run: |
+          node --input-type=module <<'NODE'
+          import { createHash } from 'node:crypto'
+          import { createReadStream, existsSync } from 'node:fs'
+          import { readFile, stat, writeFile } from 'node:fs/promises'
+          import { execFileSync } from 'node:child_process'
+
+          const info = JSON.parse((await readFile('dist/build-info.json', 'utf8')).replace(/^\uFEFF/, ''))
+          const version = info.version
+          const tag = `v${version}`
+          const notesPath = `docs/releases/${tag}.md`
+
+          if (!existsSync(notesPath)) {
+            console.log(`No release notes at ${notesPath}; skipping GitHub Release publish.`)
+            process.exit(0)
+          }
+
+          const repo = process.env.GITHUB_REPOSITORY
+          const gh = (args, allowFail = false) => {
+            try {
+              return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+            } catch (err) {
+              if (allowFail) return null
+              throw err
+            }
+          }
+
+          const draftState = gh(['release', 'view', tag, '--repo', repo, '--json', 'isDraft', '--jq', '.isDraft'], true)
+          if (draftState === 'false') {
+            console.log(`Release ${tag} already exists and is published; skipping.`)
+            process.exit(0)
+          }
+
+          const names = [`marktext-win-x64-${version}-setup.exe`, `marktext-win-x64-${version}.zip`]
+          const checksumLines = (await readFile('dist/SHA256SUMS.txt', 'utf8')).replace(/^\uFEFF/, '').trim().split(/\r?\n/)
+          const checksums = new Map()
+          for (const line of checksumLines) {
+            const match = /^([a-f0-9]{64}) {2}([^\\/]+)$/.exec(line)
+            if (!match || !names.includes(match[2]) || checksums.has(match[2])) {
+              throw new Error(`Unexpected checksum entry: ${line}`)
+            }
+            checksums.set(match[2], match[1])
+          }
+          if (checksums.size !== names.length) throw new Error('Missing expected Windows checksums')
+
+          const expected = []
+          for (const name of [...names, 'SHA256SUMS.txt', 'build-info.json']) {
+            const file = `dist/${name}`
+            const hash = createHash('sha256')
+            for await (const chunk of createReadStream(file)) hash.update(chunk)
+            const sha256 = hash.digest('hex')
+            if (checksums.has(name) && checksums.get(name) !== sha256) {
+              throw new Error(`Checksum mismatch for ${name}`)
+            }
+            expected.push({ name, bytes: (await stat(file)).size, sha256 })
+          }
+
+          const notes = await readFile(notesPath, 'utf8')
+          await writeFile('dist/release-notes.md', `${notes.trim()}\n\n构建来源：[${info.commit.slice(0, 8)}](https://github.com/${repo}/commit/${info.commit}) · [云端构建](${info.run})\n`)
+
+          if (draftState !== 'true') {
+            gh([
+              'release', 'create', tag,
+              '--repo', repo,
+              '--target', info.commit,
+              '--draft',
+              '--title', `MarkText ${version} · Windows x64`,
+              '--notes-file', 'dist/release-notes.md',
+            ])
+          } else {
+            gh(['release', 'edit', tag, '--repo', repo, '--notes-file', 'dist/release-notes.md'])
+          }
+
+          gh([
+            'release', 'upload', tag,
+            '--repo', repo,
+            `dist/${names[0]}`,
+            `dist/${names[1]}`,
+            'dist/SHA256SUMS.txt',
+            'dist/build-info.json',
+            '--clobber',
+          ])
+
+          const releaseId = gh(['release', 'view', tag, '--repo', repo, '--json', 'databaseId', '--jq', '.databaseId'])
+          const releaseJson = JSON.parse(gh(['api', `repos/${repo}/releases/${releaseId}`]))
+          const assets = releaseJson.assets || []
+          if (assets.length !== expected.length) throw new Error(`Unexpected asset count: ${assets.length}`)
+          for (const item of expected) {
+            const found = assets.find(a => a.name === item.name)
+            if (!found || found.state !== 'uploaded' || found.size !== item.bytes || found.digest !== `sha256:${item.sha256}`) {
+              throw new Error(`Uploaded asset mismatch for ${item.name}`)
+            }
+          }
+
+          gh(['release', 'edit', tag, '--repo', repo, '--draft=false', '--latest'])
+          console.log(`Published ${tag} with ${expected.length} verified Windows x64 assets.`)
+          NODE

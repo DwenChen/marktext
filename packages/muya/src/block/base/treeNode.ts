@@ -27,6 +27,8 @@ class TreeNode implements ILinkedNode {
 
     static blockName = 'tree.node';
 
+    hasDeferredMath = false;
+
     private _isDisposed = false;
 
     get disposed() {

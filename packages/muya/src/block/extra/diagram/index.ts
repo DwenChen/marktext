@@ -1,6 +1,7 @@
 import type { Muya } from '../../../muya';
 import type { IDiagramMeta, IDiagramState } from '../../../state/types';
 import type { TBlockPath } from '../../types';
+import type DiagramPreview from './diagramPreview';
 import logger from '../../../utils/logger';
 import { loadLanguage } from '../../../utils/prism';
 import Parent from '../../base/parent';
@@ -14,7 +15,6 @@ class DiagramBlock extends Parent {
 
     static create(muya: Muya, state: IDiagramState) {
         const diagramBlock = new DiagramBlock(muya, state);
-        const { lang } = state.meta;
         const diagramPreview = ScrollPage.loadBlock('diagram-preview').create(
             muya,
             state,
@@ -27,25 +27,38 @@ class DiagramBlock extends Parent {
         diagramBlock.appendAttachment(diagramPreview);
         diagramBlock.append(diagramContainer);
 
-        !!lang
-        && loadLanguage(lang)
+        if (muya.editor?.deferHeavyRender) {
+            muya.editor.viewportRenderer?.register(diagramBlock, 'diagram');
+        }
+        else {
+            diagramBlock._loadHighlightLanguage();
+        }
+
+        return diagramBlock;
+    }
+
+    private _loadHighlightLanguage() {
+        const { lang } = this.meta;
+        if (!lang)
+            return;
+        loadLanguage(lang)
             .then((infoList) => {
                 if (!Array.isArray(infoList))
                     return;
-                // There are three status `loaded`, `noexist` and `cached`.
-                // if the status is `loaded`, indicated that it's a new loaded language
                 const needRender = infoList.some(
                     ({ status }) => status === 'loaded' || status === 'cached',
                 );
                 if (needRender)
-                    diagramBlock.lastContentInDescendant()?.update();
+                    this.lastContentInDescendant()?.update();
             })
             .catch((err) => {
-                // if no parameter provided, will cause error.
                 debug.warn(err);
             });
+    }
 
-        return diagramBlock;
+    hydrateHeavyRender() {
+        (this.attachments.head as DiagramPreview | null)?.hydrate();
+        this._loadHighlightLanguage();
     }
 
     override get path() {

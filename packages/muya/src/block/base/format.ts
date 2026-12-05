@@ -565,6 +565,8 @@ class Format extends Content {
         if (!isMouseEvent(event))
             return;
 
+        this.muya.editor?.viewportRenderer?.hydrateNode(this);
+
         // Handler click inline math and inline ruby html. Use `Element`, not
         // `HTMLElement` — inline-math KaTeX output is SVG, and a click that
         // lands on an `<svg>` path still has to walk up to the wrapping

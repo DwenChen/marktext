@@ -8,8 +8,32 @@ import { BLOCK_DOM_PROPERTY } from '../../config';
 import { isHTMLElement, isMouseEvent } from '../../utils';
 import logger from '../../utils/logger';
 import Parent from '../base/parent';
+import { EAGER_TOP_BLOCKS, shouldDeferHeavyRendering } from './viewportRenderer';
 
 const debug = logger('scrollpage:');
+
+function buildStateBlocks(muya: Muya, state: TState[]): Parent[] {
+    const { editor } = muya;
+    const deferHeavy = shouldDeferHeavyRendering(state);
+    const prevDeferHeavy = editor.deferHeavyRender;
+    const prevDeferMath = editor.inlineRenderer.renderer.deferMath;
+    const blocks: Parent[] = [];
+
+    try {
+        for (let i = 0; i < state.length; i++) {
+            const shouldDefer = deferHeavy && i >= EAGER_TOP_BLOCKS;
+            editor.deferHeavyRender = shouldDefer;
+            editor.inlineRenderer.renderer.deferMath = shouldDefer;
+            blocks.push(ScrollPage.loadBlock(state[i].name).create(muya, state[i]));
+        }
+    }
+    finally {
+        editor.deferHeavyRender = prevDeferHeavy;
+        editor.inlineRenderer.renderer.deferMath = prevDeferMath;
+    }
+
+    return blocks;
+}
 
 interface IBlurFocus {
     blur: Nullable<Content>;
@@ -51,11 +75,7 @@ export class ScrollPage extends Parent {
     static create(muya: Muya, state: TState[]) {
         const scrollPage = new ScrollPage(muya);
 
-        scrollPage.append(
-            ...state.map((block) => {
-                return this.loadBlock(block.name).create(muya, block);
-            }),
-        );
+        scrollPage.append(...buildStateBlocks(muya, state));
 
         scrollPage.parent!.domNode!.appendChild(scrollPage.domNode!);
 
@@ -98,14 +118,16 @@ export class ScrollPage extends Parent {
         muya.editor.selection.clear();
         muya.editor.activeContentBlock = null;
         this._blurFocus = { blur: null, focus: null };
+        muya.editor.viewportRenderer.reset();
         muya.eventCenter.detachDOMEventsIn(this.domNode!);
         this.children.forEach(child => child.dispose());
         this.empty();
-        this.append(
-            ...state.map((block) => {
-                return ScrollPage.loadBlock(block.name).create(muya, block);
-            }),
-        );
+        this.append(...buildStateBlocks(muya, state));
+    }
+
+    override dispose() {
+        this.muya.editor.viewportRenderer.dispose();
+        super.dispose();
     }
 
     /**

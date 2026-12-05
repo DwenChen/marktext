@@ -28,93 +28,95 @@
     </section>
     <section class="category">
       <div
-        v-for="c of getCategory()"
-        :key="c.name"
-        class="item"
-        :class="{ active: c.label === currentCategory }"
-        @click="handleCategoryItemClick(c)"
+        v-for="group of categoryGroups"
+        :key="group.id"
+        class="category-group"
       >
-        <component :is="c.icon" />
-        <span>{{ c.name }}</span>
+        <div class="category-group-title">
+          {{ group.title }}
+        </div>
+        <div
+          v-for="c of group.items"
+          :key="c.label"
+          class="item"
+          :class="{ active: c.label === currentCategory }"
+          @click="handleCategoryItemClick(c)"
+        >
+          <component :is="c.icon" />
+          <span>{{ c.name }}</span>
+        </div>
       </div>
     </section>
   </div>
 </template>
 <script setup lang="ts">
-import { getCategory, getTranslatedSearchContent } from './config'
-import { ref, watch, onMounted, onUnmounted } from 'vue'
+import { computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { Search } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
+import {
+  getCategoryGroups,
+  getTranslatedSearchContent,
+  type PrefCategory,
+  type TranslatedSearchEntry
+} from './config'
 
-interface SearchEntry {
-  key: string
-  category: string
-  categoryEn: string
-  preference: string
-  preferenceEn: string
-  routeCategory: string
-  description: string
-  enum: unknown[] | undefined
-}
-
-interface CategoryItem {
-  name: string
-  path: string
-}
-
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const router = useRouter()
 const route = useRoute()
 
 const currentCategory = ref<string>('general')
-const restaurants = ref<SearchEntry[]>([])
+const searchEntries = ref<TranslatedSearchEntry[]>([])
 const state = ref<string>('')
+const categoryGroups = computed(() => getCategoryGroups())
 
 watch(
   () => route.name,
   (newRouteName) => {
-    if (newRouteName) {
-      currentCategory.value = String(newRouteName)
-    }
+    currentCategory.value = newRouteName ? String(newRouteName) : 'general'
   }
 )
 
-const querySearch = (queryString: string, cb: (results: SearchEntry[]) => void): void => {
+watch(locale, () => {
+  searchEntries.value = getTranslatedSearchContent()
+})
+
+const querySearch = (queryString: string, cb: (results: TranslatedSearchEntry[]) => void): void => {
   const results = queryString
-    ? restaurants.value.filter(createFilter(queryString))
-    : restaurants.value
+    ? searchEntries.value.filter(createFilter(queryString))
+    : searchEntries.value
   cb(results)
 }
 
-const createFilter = (queryString: string): ((restaurant: SearchEntry) => boolean) => {
+const createFilter = (queryString: string): ((entry: TranslatedSearchEntry) => boolean) => {
   const q = queryString.toLowerCase()
-  return (restaurant: SearchEntry): boolean => {
-    // Support both the current language and English keywords
+  return (entry: TranslatedSearchEntry): boolean => {
     const fields = [
-      restaurant.preference,
-      restaurant.category,
-      restaurant.preferenceEn,
-      restaurant.categoryEn
+      entry.preference,
+      entry.category,
+      entry.preferenceEn,
+      entry.categoryEn
     ]
       .filter(Boolean)
       .map((s) => String(s).toLowerCase())
-    return fields.some((f) => f.indexOf(q) >= 0)
+    return fields.some((f) => f.includes(q))
   }
 }
 
-const loadAll = (): SearchEntry[] => getTranslatedSearchContent()
-
-const handleSelect = (item: SearchEntry | null | undefined): void => {
-  // Use a safe routeCategory to avoid a blank screen caused by invalid categories
-  const target =
-    item && item.routeCategory ? item.routeCategory : (item?.category || 'general').toLowerCase()
-  router.push({ path: `/preference/${target}` }).catch(() => {})
+const handleSelect = (item: Record<string, unknown>): void => {
+  const entry = item as unknown as Partial<TranslatedSearchEntry>
+  const target = entry?.routeCategory || 'general'
+  router
+    .push({
+      path: `/preference/${target}`,
+      query: entry?.key ? { focus: entry.key } : undefined
+    })
+    .catch(() => {})
 }
 
-const handleCategoryItemClick = (item: CategoryItem): void => {
-  if (item.name.toLowerCase() !== currentCategory.value) {
+const handleCategoryItemClick = (item: PrefCategory): void => {
+  if (item.label !== currentCategory.value) {
     router.push({
       path: item.path
     })
@@ -134,25 +136,12 @@ const onIpcCategoryChange = (_event: unknown, category: unknown): void => {
 }
 
 onMounted(() => {
-  restaurants.value = loadAll()
-  if (route.name) {
-    currentCategory.value = String(route.name)
-  }
+  searchEntries.value = getTranslatedSearchContent()
+  currentCategory.value = route.name ? String(route.name) : 'general'
   window.electron.ipcRenderer.on('settings::change-tab', onIpcCategoryChange)
-  // Listen for language changes and refresh the search index
-  const languageChanged = (): void => {
-    restaurants.value = loadAll()
-  }
-  window.addEventListener('languageChanged', languageChanged)
-  // Remove listener on unmount
-  onUnmounted(() => window.removeEventListener('languageChanged', languageChanged))
 })
 
 onUnmounted(() => {
-  // removeAllListeners takes a single channel argument. The handler ref was
-  // passed historically but ignored by the typed bridge; removing only the
-  // handler we registered would require holding the unsubscribe callback
-  // returned by `.on`, which is not yet plumbed through here.
   window.electron.ipcRenderer.removeAllListeners('settings::change-tab')
 })
 </script>
@@ -178,7 +167,7 @@ onUnmounted(() => {
 .search-wrapper {
   -webkit-app-region: no-drag;
   padding: 0 16px;
-  margin: 18px 0;
+  margin: 18px 0 12px;
 }
 .el-autocomplete {
   width: 100%;
@@ -228,10 +217,27 @@ onUnmounted(() => {
 .category {
   -webkit-app-region: no-drag;
   overflow-y: auto;
+  padding-bottom: 16px;
+  & .category-group {
+    margin-bottom: 10px;
+  }
+  & .category-group:not(:last-child) {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--editorColor04);
+  }
+  & .category-group-title {
+    padding: 4px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--editorColor50);
+    user-select: none;
+  }
   & .item {
     width: 100%;
-    height: 38px;
-    font-size: 16px;
+    height: 36px;
+    font-size: 15px;
     color: var(--sideBarColor);
     padding-left: 16px;
     box-sizing: border-box;
@@ -242,8 +248,8 @@ onUnmounted(() => {
     position: relative;
     user-select: none;
     & > svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       color: var(--sideBarColor);
       margin-right: 12px;
     }
@@ -268,6 +274,7 @@ onUnmounted(() => {
     }
     &.active {
       color: var(--sideBarTitleColor);
+      font-weight: 500;
     }
     &.active::before {
       height: 100%;

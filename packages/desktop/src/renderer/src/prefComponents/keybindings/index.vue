@@ -14,8 +14,24 @@
           class="link-icon"
         /></a>.
       </div>
+      <div class="keybindings-toolbar">
+        <el-input
+          v-model="filterQuery"
+          class="keybindings-filter"
+          size="small"
+          clearable
+          :placeholder="t('preferences.keybindings.filterPlaceholder')"
+        >
+          <template #prefix>
+            <Search
+              width="14"
+              height="14"
+            />
+          </template>
+        </el-input>
+      </div>
       <el-table
-        :data="keybindingList"
+        :data="filteredKeybindingList"
         style="width: 100%"
       >
         <el-table-column
@@ -110,13 +126,13 @@
 <script setup lang="ts">
 import log from 'electron-log'
 import { setKeyboardLayout } from '@hfelix/electron-localshortcut'
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import Separator from '../common/separator/index.vue'
 import KeyInputDialog from './key-input-dialog.vue'
 import KeybindingConfigurator from './KeybindingConfigurator'
 import type { UiKeybinding } from './KeybindingConfigurator'
 import notice from '@/services/notification'
-import { Edit, RefreshRight, Delete } from '@element-plus/icons-vue'
+import { Edit, RefreshRight, Delete, Search } from '@element-plus/icons-vue'
 import LinkIcon from '@/components/icons/LinkIcon.vue'
 import { useI18n } from 'vue-i18n'
 
@@ -126,6 +142,18 @@ const showDebugTools = ref<boolean>(false)
 const keybindingConfigurator = ref<KeybindingConfigurator | null>(null)
 const selectedShortcutId = ref<string | null>(null)
 const keybindingList = ref<UiKeybinding[]>([])
+const filterQuery = ref<string>('')
+
+const filteredKeybindingList = computed<UiKeybinding[]>(() => {
+  const q = filterQuery.value.trim().toLowerCase()
+  if (!q) return keybindingList.value
+  return keybindingList.value.filter(
+    (item) =>
+      item.description.toLowerCase().includes(q) ||
+      item.accelerator.toLowerCase().includes(q) ||
+      item.id.toLowerCase().includes(q)
+  )
+})
 
 // Function to rebuild the keybinding list
 const rebuildKeybindingList = (): void => {
@@ -262,6 +290,12 @@ const dumpKeyboardInformation = (): void => {
   }
   & .keybindings > div.text {
     margin-bottom: 10px;
+  }
+  & .keybindings-toolbar {
+    margin: 12px 0;
+  }
+  & .keybindings-filter {
+    max-width: 320px;
   }
   & .link {
     color: var(--themeColor);

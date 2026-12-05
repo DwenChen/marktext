@@ -466,7 +466,7 @@
         "zoom": "Zoom"
       },
       "startup": {
-        "title": "Démarrage",
+        "title": "Démarrage et fenêtres",
         "layoutOptions": "Options de mise en page",
         "startupFilesFolders": "Fichiers/dossiers au démarrage",
         "restorePreviousState": "Restaurer l'état précédent de l'éditeur",
@@ -486,7 +486,7 @@
         "recheck": "Revérifier"
       },
       "sidebar": {
-        "title": "Barre latérale",
+        "title": "Barre latérale et fichiers",
         "wrapTextInToc": "Retour à la ligne dans la table des matières",
         "showOpenedFiles": "Afficher les fichiers ouverts",
         "autoReveal": "Afficher le fichier actif dans la barre latérale",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "Interface et langue"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "Fermeture automatique des guillemets"
       },
       "fileRepresentation": {
-        "title": "Représentation de fichier",
+        "title": "Format de fichier et encodage",
         "tabWidth": "Largeur de tabulation",
         "lineSeparator": "Séparateur de ligne",
         "defaultEncoding": "Encodage par défaut",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "Retour à la ligne des blocs de code",
         "sourceCodeLineNumbers": "Afficher les numéros de ligne en mode code source"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "Mise en page et affichage",
+        "openTheme": "Ouvrir le thème du document"
+      },
+      "assistance": {
+        "title": "Aide à la saisie"
+      },
+      "codeAndSource": {
+        "title": "Blocs de code et mode source"
+      }
     },
     "image": {
       "title": "Image",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "Extensions",
+        "title": "Extensions de syntaxe",
         "superSubScript": "Exposant/Indice",
         "footnote": "Note de bas de page",
         "footnoteNotes": "Notes de bas de page",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "Délimiteur de liste ordonnée",
         "preferLooseListItem": "Préférer les éléments de liste lâches",
-        "title": "Listes",
+        "title": "Listes et métadonnées",
         "looseListItemDescription": "Les listes espacées séparent les éléments par une ligne vide dans Markdown et davantage d’espace dans l’éditeur. Exemple :\n- Premier élément\n\n- Deuxième élément\nCe réglage concerne les nouvelles listes. Pour modifier une liste existante, placez le curseur dedans puis choisissez Paragraphe → Élément de liste lâche."
+      },
+      "math": {
+        "title": "Formules mathématiques"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "Options",
         "reset": "Réinitialiser",
         "unbind": "Délier"
-      }
+      },
+      "filterPlaceholder": "Filtrer les raccourcis..."
     },
     "selectFont": "Sélectionner une police",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "Activer la vérification orthographique",
       "hideMarksForErrors": "Masquer les marques d'erreurs orthographiques",
       "title": "Vérification orthographique"
+    },
+    "sidebarGroups": {
+      "workspace": "Espace de travail",
+      "appearanceAndMedia": "Apparence et médias",
+      "shortcuts": "Raccourcis"
     }
   },
   "about": {

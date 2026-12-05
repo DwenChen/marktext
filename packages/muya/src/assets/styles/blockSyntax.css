@@ -28,9 +28,9 @@
     cursor: text;
 }
 
-/* Resize query invalidation traverses the document. Only math previews need
-   this container; ordinary documents can keep Chromium's layout fast path. */
-.mu-container:has(.mu-math) {
+/* Resize query invalidation traverses the document. Only an active inline-math
+   editor popup needs this container; normal browsing stays on Chromium's fast path. */
+.mu-container:has(> .mu-active .mu-math:not(.mu-hide)) {
     /* `--editor-area-width` may be a percentage (marktext's Max width
        preference), so the text column's width is only known at layout time.
        Naming it a query container lets content that must not outgrow the
@@ -468,6 +468,32 @@ ol.mu-order-list ol.mu-order-list ul.mu-bullet-list {
     list-style-type: square;
 }
 
+/* Skip layout/paint of offscreen top-level blocks; keeps cursor-active block and
+   print views unclipped. Placed ahead of `.mu-focus-mode` and `figure.mu-math-block`
+   rules to satisfy stylelint no-descending-specificity. */
+.mu-container > * {
+    contain-intrinsic-size: auto 32px;
+    content-visibility: auto;
+}
+
+.mu-container > pre.mu-code-block {
+    contain-intrinsic-size: auto 120px;
+}
+
+.mu-container > figure.mu-table {
+    contain-intrinsic-size: auto 160px;
+}
+
+.mu-container > .mu-active {
+    content-visibility: visible;
+}
+
+@media print {
+    .mu-container > * {
+        content-visibility: visible;
+    }
+}
+
 /* Focus mode (mirrors marktext muyajs `.ag-focus-mode`): when the editor
    container carries `mu-focus-mode`, dim every top-level block and restore full
    opacity on the active one. `mu-active` is applied to the whole ancestor chain
@@ -792,6 +818,11 @@ figure.mu-html-block.mu-disable-html-render .mu-html-preview {
 figure.mu-math-block,
 figure.mu-diagram-block {
     position: relative;
+}
+
+.mu-container > figure.mu-math-block,
+.mu-container > figure.mu-diagram-block {
+    contain-intrinsic-size: auto 140px;
 }
 
 figure.mu-html-block:not(.mu-active, .mu-disable-html-render):hover,

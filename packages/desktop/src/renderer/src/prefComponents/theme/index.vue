@@ -5,6 +5,7 @@
       {{ t('preferences.theme.description') }}
     </p>
     <cur-select
+      data-pref-key="theme"
       class="document-theme-select"
       :description="t('preferences.theme.select')"
       :value="theme"

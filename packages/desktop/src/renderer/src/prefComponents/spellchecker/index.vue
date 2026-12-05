@@ -4,6 +4,7 @@
     <compound>
       <template #head>
         <bool
+          data-pref-key="spellcheckerEnabled"
           :description="t('preferences.spellchecker.enableSpellChecking')"
           :bool="spellcheckerEnabled"
           :on-change="handleSpellcheckerEnabled"
@@ -11,6 +12,7 @@
       </template>
       <template #children>
         <bool
+          data-pref-key="spellcheckerNoUnderline"
           :description="t('preferences.spellchecker.hideMarksForErrors')"
           :bool="spellcheckerNoUnderline"
           :disable="!spellcheckerEnabled"
@@ -25,6 +27,7 @@
         />
         <cur-select
           v-show="!isOsx"
+          data-pref-key="spellcheckerLanguage"
           :description="t('preferences.spellchecker.defaultLanguage')"
           :value="spellcheckerLanguage"
           :options="availableDictionaries"

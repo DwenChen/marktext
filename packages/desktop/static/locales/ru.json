@@ -466,7 +466,7 @@
         "zoom": "Масштаб"
       },
       "startup": {
-        "title": "Параметры запуска",
+        "title": "Запуск и окна",
         "layoutOptions": "Параметры макета",
         "startupFilesFolders": "Файлы/папки при запуске",
         "restorePreviousState": "Восстановить предыдущее состояние редактора",
@@ -486,7 +486,7 @@
         "recheck": "Проверить снова"
       },
       "sidebar": {
-        "title": "Боковая панель",
+        "title": "Боковая панель и файлы",
         "wrapTextInToc": "Переносить текст в оглавлении",
         "showOpenedFiles": "Показывать открытые файлы",
         "autoReveal": "Показывать активный файл на боковой панели",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "Интерфейс и язык"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "Автоматически закрывать кавычки"
       },
       "fileRepresentation": {
-        "title": "Представление файла",
+        "title": "Формат файла и кодировка",
         "tabWidth": "Ширина табуляции",
         "lineSeparator": "Разделитель строк",
         "defaultEncoding": "Кодировка по умолчанию",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "Переносить блоки кода",
         "sourceCodeLineNumbers": "Показывать номера строк в режиме исходного кода"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "Макет и отображение",
+        "openTheme": "Открыть тему документа"
+      },
+      "assistance": {
+        "title": "Помощь при редактировании"
+      },
+      "codeAndSource": {
+        "title": "Блоки кода и режим исходника"
+      }
     },
     "image": {
       "title": "Изображения",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "Расширения",
+        "title": "Расширения синтаксиса",
         "superSubScript": "Верхний/нижний индекс",
         "footnote": "Сноска",
         "footnoteNotes": "Примечания к сноскам",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "Разделитель нумерованного списка",
         "preferLooseListItem": "Предпочитать свободные элементы списка",
-        "title": "Списки",
+        "title": "Списки и метаданные",
         "looseListItemDescription": "Свободные списки разделяют элементы пустой строкой в Markdown и увеличивают интервалы в редакторе. Пример:\n- Первый элемент\n\n- Второй элемент\nНастройка применяется к новым спискам. Для существующего списка поместите в него курсор и выберите Абзац → Свободный элемент списка."
+      },
+      "math": {
+        "title": "Математические формулы"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "Параметры",
         "reset": "Сбросить",
         "unbind": "Отвязать"
-      }
+      },
+      "filterPlaceholder": "Фильтр сочетаний клавиш..."
     },
     "selectFont": "Выбрать шрифт",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "Включить проверку орфографии",
       "hideMarksForErrors": "Скрывать пометки орфографических ошибок",
       "title": "Проверка орфографии"
+    },
+    "sidebarGroups": {
+      "workspace": "Рабочее пространство",
+      "appearanceAndMedia": "Внешний вид и медиа",
+      "shortcuts": "Сочетания клавиш"
     }
   },
   "about": {

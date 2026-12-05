@@ -280,6 +280,9 @@ let spellchecker: SpellChecker | null = null
 let switchLanguageCommand: SpellcheckerLanguageCommand | null = null
 // The engine has no `scroll` event; we listen on the scroll container directly.
 let scrollHandler: ((e: Event) => void) | null = null
+let scrollPersistTimer: ReturnType<typeof setTimeout> | null = null
+let activeHeadingRafId: number | null = null
+let pendingActiveHeadingY: number | null = null
 
 // The engine's undo/redo history (`getHistory()`) has a different shape than
 // the desktop store's `tab.history` (which drives the save/dirty tracking and
@@ -1282,6 +1285,18 @@ const updateActiveHeading = (viewportY: number): void => {
   editorStore.SET_ACTIVE_HEADING(findActiveHeadingSlug(positions, viewportY))
 }
 
+const scheduleUpdateActiveHeading = (viewportY: number): void => {
+  pendingActiveHeadingY = viewportY
+  if (activeHeadingRafId !== null) return
+  activeHeadingRafId = requestAnimationFrame(() => {
+    activeHeadingRafId = null
+    if (pendingActiveHeadingY === null) return
+    const y = pendingActiveHeadingY
+    pendingActiveHeadingY = null
+    updateActiveHeading(y)
+  })
+}
+
 const scrollToCursor = (duration = 300) => {
   nextTick(() => {
     const container = getScrollContainer()
@@ -2031,11 +2046,19 @@ onMounted(() => {
   })
 
   // The engine does not emit `scroll`; listen on the scroll container directly
-  // so the desktop can persist each tab's scroll position.
+  // so the desktop can persist each tab's scroll position. Throttle updates so
+  // fast scrolling does not trigger Pinia writes + debounce resets every frame.
   scrollHandler = () => {
-    if (currentFile.value) {
-      editorStore.updateScrollPosition(currentFile.value.id, container.scrollTop)
-    }
+    const fileId = currentFile.value?.id
+    if (!fileId) return
+    if (scrollPersistTimer !== null) return
+    scrollPersistTimer = setTimeout(() => {
+      scrollPersistTimer = null
+      const activeId = currentFile.value?.id
+      if (activeId) {
+        editorStore.updateScrollPosition(activeId, container.scrollTop)
+      }
+    }, 150)
   }
   container.addEventListener('scroll', scrollHandler, { passive: true })
 
@@ -2094,7 +2117,7 @@ onMounted(() => {
     if (y != null) {
       // Before the scrolling below: a 0-duration `animatedScrollTo` assigns
       // `scrollTop` at once, moving the headings out from under `y`.
-      updateActiveHeading(y)
+      scheduleUpdateActiveHeading(y)
 
       if (typewriter.value) {
         const startPosition = container.scrollTop
@@ -2176,6 +2199,15 @@ onBeforeUnmount(() => {
 
   // Remove the manual scroll listener; engine `on(...)` listeners are torn down
   // by `destroy()` → `eventCenter.unsubscribeAll()`.
+  if (scrollPersistTimer !== null) {
+    clearTimeout(scrollPersistTimer)
+    scrollPersistTimer = null
+  }
+  if (activeHeadingRafId !== null) {
+    cancelAnimationFrame(activeHeadingRafId)
+    activeHeadingRafId = null
+  }
+  pendingActiveHeadingY = null
   if (scrollHandler && editor.value) {
     const container = getScrollContainer()
     container?.removeEventListener('scroll', scrollHandler)

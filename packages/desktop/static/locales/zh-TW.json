@@ -466,7 +466,7 @@
         "zoom": "縮放"
       },
       "startup": {
-        "title": "啟動",
+        "title": "啟動與視窗",
         "layoutOptions": "版面配置選項",
         "startupFilesFolders": "啟動檔案/資料夾",
         "restorePreviousState": "還原上次編輯器狀態",
@@ -486,7 +486,7 @@
         "recheck": "重新檢測"
       },
       "sidebar": {
-        "title": "側邊欄",
+        "title": "側邊欄與檔案樹",
         "wrapTextInToc": "在目錄中換行文字",
         "showOpenedFiles": "顯示已開啟的檔案",
         "autoReveal": "在側邊欄中定位目前檔案",
@@ -529,6 +529,9 @@
         "system": "跟隨系統（預設）",
         "light": "淺色",
         "dark": "深色"
+      },
+      "interface": {
+        "title": "介面與語言"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "自動關閉引號"
       },
       "fileRepresentation": {
-        "title": "檔案表示",
+        "title": "檔案格式與編碼",
         "tabWidth": "Tab 寬度",
         "lineSeparator": "行分隔符",
         "defaultEncoding": "預設編碼",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "換行程式碼區塊",
         "sourceCodeLineNumbers": "在原始碼模式中顯示行號"
       },
-      "resizeSidebar": "調整側邊欄寬度"
+      "resizeSidebar": "調整側邊欄寬度",
+      "layout": {
+        "title": "排版與顯示",
+        "openTheme": "前往文件主題"
+      },
+      "assistance": {
+        "title": "編輯輔助"
+      },
+      "codeAndSource": {
+        "title": "程式碼區塊與原始碼模式"
+      }
     },
     "image": {
       "title": "圖片",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "PicGo 設定",
       "extensions": {
-        "title": "擴充功能",
+        "title": "語法擴充",
         "superSubScript": "上標/下標",
         "footnote": "腳註",
         "footnoteNotes": "腳註備註",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "有序清單分隔符",
         "preferLooseListItem": "偏好鬆散清單項目",
-        "title": "清單",
+        "title": "清單與中繼資料",
         "looseListItemDescription": "鬆散清單在 Markdown 的項目之間保留空白行，並在編輯器中顯示較大的段落間距。例如：\n- 第一項\n\n- 第二項\n此偏好只影響新建清單。若要切換既有清單，請將游標放入清單，再選擇「段落 → 鬆散清單項目」。"
+      },
+      "math": {
+        "title": "數學公式"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "選項",
         "reset": "重設",
         "unbind": "解除綁定"
-      }
+      },
+      "filterPlaceholder": "搜尋快捷鍵或指令..."
     },
     "selectFont": "選擇字型",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "啟用拼字檢查",
       "hideMarksForErrors": "隱藏拼字錯誤標記",
       "title": "拼字檢查"
+    },
+    "sidebarGroups": {
+      "workspace": "基礎與工作區",
+      "appearanceAndMedia": "外觀與媒體",
+      "shortcuts": "快捷操作"
     }
   },
   "about": {

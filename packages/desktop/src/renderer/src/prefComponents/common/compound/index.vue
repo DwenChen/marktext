@@ -25,16 +25,22 @@ defineProps<{
 .pref-compound-item {
   font-size: 14px;
   user-select: none;
-  margin: 32px 0;
+  margin: 20px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--editorColor10);
+  border-radius: 8px;
+  background: var(--editorColor04);
   color: var(--editorColor);
 
   & .pref-compound-head h6.title {
-    padding-bottom: 6px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--editorColor10);
+    font-weight: 600;
   }
 
   & .pref-compound-body {
     padding: 0;
-    margin-top: -4px;
   }
 
   & .description {

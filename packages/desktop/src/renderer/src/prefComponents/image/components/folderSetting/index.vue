@@ -27,6 +27,7 @@
     <compound>
       <template #head>
         <bool
+          data-pref-key="imagePreferRelativeDirectory"
           :description="t('preferences.image.folderSetting.preferRelative')"
           more="https://marktext.me/docs/images"
           :bool="imagePreferRelativeDirectory"
@@ -35,6 +36,7 @@
       </template>
       <template #children>
         <CurSelect
+          data-pref-key="imageRelativeDirectoryBase"
           :description="t('preferences.image.folderSetting.relativeCopyLocation')"
           :value="imageRelativeDirectoryBase"
           :disable="!imagePreferRelativeDirectory"
@@ -42,6 +44,7 @@
           :on-change="(value) => onSelectChange('imageRelativeDirectoryBase', value)"
         />
         <text-box
+          data-pref-key="imageRelativeDirectoryName"
           :description="t('preferences.image.folderSetting.relativeFolderName')"
           :input="imageRelativeDirectoryName"
           :disable="!imagePreferRelativeDirectory"

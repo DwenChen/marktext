@@ -466,7 +466,7 @@
         "zoom": "Yakınlaştırma"
       },
       "startup": {
-        "title": "Başlangıç Seçenekleri",
+        "title": "Başlangıç ve Pencereler",
         "layoutOptions": "Düzen Seçenekleri",
         "startupFilesFolders": "Başlangıç Dosyaları/Klasörleri",
         "restorePreviousState": "Önceki düzenleyici durumunu geri yükle",
@@ -486,7 +486,7 @@
         "recheck": "Yeniden Denetle"
       },
       "sidebar": {
-        "title": "Kenar Çubuğu",
+        "title": "Kenar Çubuğu ve Dosya Ağacı",
         "wrapTextInToc": "İçindekilerde metni kaydır",
         "showOpenedFiles": "Açık dosyaları göster",
         "autoReveal": "Etkin dosyayı kenar çubuğunda göster",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "Arayüz ve Dil"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "Tırnakları otomatik kapat"
       },
       "fileRepresentation": {
-        "title": "Dosya Gösterimi",
+        "title": "Dosya Biçimi ve Kodlama",
         "tabWidth": "Sekme genişliği",
         "lineSeparator": "Satır ayırıcı",
         "defaultEncoding": "Varsayılan kodlama",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "Kod bloklarını kaydır",
         "sourceCodeLineNumbers": "Kaynak kod modunda satır numaralarını göster"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "Düzen ve Görünüm",
+        "openTheme": "Belge Temasını Aç"
+      },
+      "assistance": {
+        "title": "Düzenleme Yardımı"
+      },
+      "codeAndSource": {
+        "title": "Kod Blokları ve Kaynak Modu"
+      }
     },
     "image": {
       "title": "Görsel",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "Uzantılar",
+        "title": "Sözdizimi Uzantıları",
         "superSubScript": "Üst/Alt Simge",
         "footnote": "Dipnot",
         "footnoteNotes": "Dipnot notları",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "Sıralı liste ayracı",
         "preferLooseListItem": "Gevşek liste öğelerini tercih et",
-        "title": "Listeler",
+        "title": "Listeler ve Üst Veri",
         "looseListItemDescription": "Gevşek listeler Markdown öğeleri arasına boş satır koyar ve düzenleyicide paragraf aralığını artırır. Örnek:\n- İlk öğe\n\n- İkinci öğe\nBu tercih yeni listelere uygulanır. Var olan liste için imleci listeye yerleştirip Paragraf → Gevşek Liste Öğesi seçin."
+      },
+      "math": {
+        "title": "Matematik Formülleri"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "Seçenekler",
         "reset": "Sıfırla",
         "unbind": "Bağlantıyı Kaldır"
-      }
+      },
+      "filterPlaceholder": "Kısayolları filtrele..."
     },
     "selectFont": "Yazı Tipi Seç",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "Yazım denetimini etkinleştir",
       "hideMarksForErrors": "Yazım hataları için işaretleri gizle",
       "title": "Yazım Denetleyici"
+    },
+    "sidebarGroups": {
+      "workspace": "Çalışma Alanı",
+      "appearanceAndMedia": "Görünüm ve Medya",
+      "shortcuts": "Kısayollar"
     }
   },
   "about": {

@@ -9,6 +9,7 @@ import * as otText from 'ot-text-unicode';
 import { fromEvent, merge } from 'rxjs';
 import { registerBlocks } from '../block';
 import { ScrollPage } from '../block/scrollPage';
+import { ViewportRenderer } from '../block/scrollPage/viewportRenderer';
 import Clipboard from '../clipboard';
 import { CLASS_NAMES, isFirefox } from '../config';
 import History from '../history';
@@ -244,6 +245,8 @@ export class Editor {
     clipboard: Clipboard;
     history: History;
     scrollPage: Nullable<ScrollPage> = null;
+    viewportRenderer: ViewportRenderer;
+    deferHeavyRender = false;
 
     private _activeContentBlock: Nullable<Content> = null;
 
@@ -252,6 +255,7 @@ export class Editor {
 
         this.jsonState = new JSONState(_muya, state);
         this.inlineRenderer = new InlineRenderer(_muya);
+        this.viewportRenderer = new ViewportRenderer(_muya);
         this.selection = new Selection(_muya);
         this.searchModule = new Search(_muya);
         this.clipboard = Clipboard.create(_muya);

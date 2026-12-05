@@ -5,6 +5,7 @@ import type { Muya } from '../../index';
 import type { IRenderCursor } from '../../selection/types';
 import type InlineRenderer from '../index';
 import type { ISyntaxRenderOptions, Token } from '../types';
+import katex from 'katex';
 import { CLASS_NAMES } from '../../config';
 import { conflict, methodMixins, snakeToCamel } from '../../utils';
 import { h, toHTML } from '../../utils/snabbdom';
@@ -42,6 +43,7 @@ import strong from './strong';
 import superSubScript from './superSubScript';
 import tailHeader from './tailHeader';
 import text from './text';
+import 'katex/dist/contrib/mhchem.mjs';
 
 const inlineSyntaxRenderer = {
     backlashInToken,
@@ -92,12 +94,19 @@ export type TInlineRenderFn = (opts: ISyntaxRenderOptions) => VNode[];
 // eslint-disable-next-line ts/naming-convention
 interface Renderer extends InlineSyntaxRender {}
 
+const MAX_MATH_CACHE_SIZE = 2000;
+const RAW_SLOT_RE = /<span data-mu-raw-slot="(\d+)"><\/span>/g;
+
 @methodMixins(inlineSyntaxRenderer)
 class Renderer {
     public loadMathMap: Map<
         string,
     string | VNode | (string | VNode)[] | undefined
     > = new Map();
+
+    public deferMath = false;
+    public didDeferMath = false;
+    private _rawHtmlSlots: string[] | null = null;
 
     public loadImageMap: Map<
         string,
@@ -118,6 +127,55 @@ class Renderer {
         this.imageCacheVersion++;
         this.loadImageMap.clear();
         this.urlMap.clear();
+    }
+
+    /**
+     * Compiles and caches KaTeX HTML output (without redundant MathML nodes)
+     * so repeated renders and viewport re-hydration reuse a compact string.
+     */
+    renderMathHtml(
+        math: string,
+        displayMode: boolean,
+        type = 'inline_math',
+    ): { html: string; isError: boolean; errorMessage: string } {
+        const key = JSON.stringify([math, type, displayMode]);
+        const cached = this.loadMathMap.get(key);
+        if (typeof cached === 'string') {
+            this.loadMathMap.delete(key);
+            this.loadMathMap.set(key, cached);
+            return { html: cached, isError: false, errorMessage: '' };
+        }
+
+        try {
+            const html = katex.renderToString(math, {
+                displayMode,
+                output: 'html',
+            });
+            if (this.loadMathMap.size >= MAX_MATH_CACHE_SIZE) {
+                const oldestKey = this.loadMathMap.keys().next().value;
+                if (oldestKey !== undefined)
+                    this.loadMathMap.delete(oldestKey);
+            }
+            this.loadMathMap.set(key, html);
+            return { html, isError: false, errorMessage: '' };
+        }
+        catch (err) {
+            return {
+                html: '',
+                isError: true,
+                errorMessage: err instanceof Error ? err.message : '',
+            };
+        }
+    }
+
+    pushRawHtmlSlot(html: string): VNode | null {
+        if (!this._rawHtmlSlots)
+            return null;
+        const index = this._rawHtmlSlots.length;
+        this._rawHtmlSlots.push(html);
+        return h('span', {
+            attrs: { 'data-mu-raw-slot': String(index) },
+        });
     }
 
     constructor(public muya: Muya, public parent: InlineRenderer) {}
@@ -170,22 +228,36 @@ class Renderer {
     }
 
     output(tokens: Token[], block: Format, cursor: IRenderCursor) {
-        const children: VNode[] = tokens.reduce(
-            (acc, token) => [
-                ...acc,
-                ...this.dispatch(snakeToCamel(token.type), {
+        const slots: string[] = [];
+        this._rawHtmlSlots = slots;
+        let rawHtml = '';
+        try {
+            const children: VNode[] = [];
+            for (const token of tokens) {
+                const rendered = this.dispatch(snakeToCamel(token.type), {
                     h,
                     cursor,
                     block,
                     token,
-                }),
-            ],
-            [] as VNode[],
-        );
-        const vNode = h('span', children);
-        const rawHtml = toHTML(vNode);
+                });
+                for (const vnode of rendered)
+                    children.push(vnode);
+            }
+            const vNode = h('span', children);
+            rawHtml = toHTML(vNode);
+        }
+        finally {
+            this._rawHtmlSlots = null;
+        }
 
-        return rawHtml.replace(/^<span>([\s\S]*)<\/span>$/g, (_, p) => p);
+        const inner = rawHtml.startsWith('<span>') && rawHtml.endsWith('</span>')
+            ? rawHtml.slice(6, -7)
+            : rawHtml;
+
+        if (slots.length === 0)
+            return inner;
+
+        return inner.replace(RAW_SLOT_RE, (_, indexText: string) => slots[Number(indexText)] ?? '');
     }
 }
 

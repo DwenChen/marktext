@@ -466,7 +466,7 @@
         "zoom": "Zoom"
       },
       "startup": {
-        "title": "Opstartopties",
+        "title": "Opstarten & vensters",
         "layoutOptions": "Lay-outopties",
         "startupFilesFolders": "Opstartbestanden/-mappen",
         "restorePreviousState": "Vorige editorstatus herstellen",
@@ -486,7 +486,7 @@
         "recheck": "Opnieuw controleren"
       },
       "sidebar": {
-        "title": "Zijbalk",
+        "title": "Zijbalk & bestanden",
         "wrapTextInToc": "Tekstterugloop in inhoudsopgave",
         "showOpenedFiles": "Geopende bestanden tonen",
         "autoReveal": "Actief bestand tonen in de zijbalk",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "Interface & taal"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "Aanhalingstekens automatisch sluiten"
       },
       "fileRepresentation": {
-        "title": "Bestandsweergave",
+        "title": "Bestandsindeling & codering",
         "tabWidth": "Tabbreedte",
         "lineSeparator": "Regelscheidingsteken",
         "defaultEncoding": "Standaardcodering",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "Codeblokken terugloopbaar",
         "sourceCodeLineNumbers": "Regelnummers tonen in broncodeweergave"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "Indeling & weergave",
+        "openTheme": "Documentthema openen"
+      },
+      "assistance": {
+        "title": "Bewerkinghulp"
+      },
+      "codeAndSource": {
+        "title": "Codeblokken & bronmodus"
+      }
     },
     "image": {
       "title": "Afbeelding",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "Extensies",
+        "title": "Syntaxisextensies",
         "superSubScript": "Super-/subscript",
         "footnote": "Voetnoot",
         "footnoteNotes": "Voetnoten",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "Scheidingsteken genummerde lijst",
         "preferLooseListItem": "Losse lijstitems prefereren",
-        "title": "Lijsten",
+        "title": "Lijsten & metadata",
         "looseListItemDescription": "Losse lijsten scheiden items met een lege regel in Markdown en meer alinea-afstand in de editor. Voorbeeld:\n- Eerste item\n\n- Tweede item\nDeze voorkeur geldt voor nieuwe lijsten. Plaats de cursor in een bestaande lijst en kies Alinea → Los lijstitem om deze te wijzigen."
+      },
+      "math": {
+        "title": "Wiskundige formules"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "Opties",
         "reset": "Herstellen",
         "unbind": "Loskoppelen"
-      }
+      },
+      "filterPlaceholder": "Sneltoetsen filteren..."
     },
     "selectFont": "Lettertype selecteren",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "Spellingcontrole inschakelen",
       "hideMarksForErrors": "Markering voor spelfouten verbergen",
       "title": "Spellingcontrole"
+    },
+    "sidebarGroups": {
+      "workspace": "Werkruimte",
+      "appearanceAndMedia": "Uiterlijk & media",
+      "shortcuts": "Sneltoetsen"
     }
   },
   "about": {

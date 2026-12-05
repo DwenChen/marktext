@@ -91,6 +91,11 @@ const LANG_HASH = {
     'math-block': 'latex',
 };
 
+const UNESCAPE_LT_RE = new RegExp(MARKER_HASH['<'], 'g');
+const UNESCAPE_GT_RE = new RegExp(MARKER_HASH['>'], 'g');
+const UNESCAPE_DQ_RE = new RegExp(MARKER_HASH['"'], 'g');
+const UNESCAPE_SQ_RE = new RegExp(MARKER_HASH['\''], 'g');
+
 function hasStateMeta(
     state: CodeContentState,
 ): state is ICodeBlockState | IDiagramState | IFrontmatterState {
@@ -184,10 +189,10 @@ class CodeBlockContent extends Content {
         const fullLengthLang = transformAliasToOrigin([lang])[0];
         const domNode = this.domNode!;
         const code = escapeHTML(getHighlightHtml(text, highlights, true))
-            .replace(new RegExp(MARKER_HASH['<'], 'g'), '<')
-            .replace(new RegExp(MARKER_HASH['>'], 'g'), '>')
-            .replace(new RegExp(MARKER_HASH['"'], 'g'), '"')
-            .replace(new RegExp(MARKER_HASH['\''], 'g'), '\'');
+            .replace(UNESCAPE_LT_RE, '<')
+            .replace(UNESCAPE_GT_RE, '>')
+            .replace(UNESCAPE_DQ_RE, '"')
+            .replace(UNESCAPE_SQ_RE, '\'');
 
         // A final newline lays out no line of its own, so the caret after it has
         // nowhere to sit (#5114). Appended after highlighting: Prism's
@@ -198,6 +203,11 @@ class CodeBlockContent extends Content {
         const trailingBreak = text.endsWith('\n')
             ? `<span class="${CLASS_NAMES.MU_TRAILING_BREAK}"><br></span>`
             : '';
+
+        if (this.muya.editor?.deferHeavyRender) {
+            replaceIfChanged(domNode, code + trailingBreak);
+            return;
+        }
 
         if (
             fullLengthLang

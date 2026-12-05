@@ -22,6 +22,7 @@ export function isEmptyHtmlBlock(html: string): boolean {
 
 class HTMLPreview extends Parent {
     private _html: string;
+    private _deferred = false;
 
     static override blockName = 'html-preview';
 
@@ -46,12 +47,23 @@ class HTMLPreview extends Parent {
             contenteditable: 'false',
         };
         this.createDomNode();
+        if (muya.editor?.deferHeavyRender)
+            this._deferred = true;
+        else
+            this.update();
+    }
+
+    hydrate() {
+        if (!this._deferred || this.disposed)
+            return;
+        this._deferred = false;
         this.update();
     }
 
     update(html = this._html) {
         if (this._html !== html)
             this._html = html;
+        this._deferred = false;
 
         const { disableHtml } = this.muya.options;
         const htmlContent = sanitize(html, PREVIEW_DOMPURIFY_CONFIG, disableHtml) as string;

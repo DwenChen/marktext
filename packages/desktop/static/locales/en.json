@@ -466,7 +466,7 @@
         "zoom": "Zoom"
       },
       "startup": {
-        "title": "Startup Options",
+        "title": "Startup & Windows",
         "layoutOptions": "Layout Options",
         "startupFilesFolders": "Startup Files/Folders",
         "restorePreviousState": "Restore previous editor state",
@@ -486,7 +486,7 @@
         "recheck": "Re-check"
       },
       "sidebar": {
-        "title": "Sidebar",
+        "title": "Sidebar & File Tree",
         "wrapTextInToc": "Wrap text in table of contents",
         "showOpenedFiles": "Show opened files",
         "autoReveal": "Reveal the active file in the sidebar",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "Interface & Language"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "Auto close quotes"
       },
       "fileRepresentation": {
-        "title": "File Representation",
+        "title": "File Format & Encoding",
         "tabWidth": "Tab width",
         "lineSeparator": "Line separator",
         "defaultEncoding": "Default encoding",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "Wrap code blocks",
         "sourceCodeLineNumbers": "Show line numbers in source code mode"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "Layout & Display",
+        "openTheme": "Open Document Theme"
+      },
+      "assistance": {
+        "title": "Editing & Assistance"
+      },
+      "codeAndSource": {
+        "title": "Code & Source Mode"
+      }
     },
     "image": {
       "title": "Image",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "Extensions",
+        "title": "Syntax Extensions",
         "superSubScript": "Super/Sub script",
         "footnote": "Footnote",
         "footnoteNotes": "Footnote notes",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "Ordered list delimiter",
         "preferLooseListItem": "Prefer loose list items",
-        "title": "Lists",
+        "title": "Lists & Metadata",
         "looseListItemDescription": "Loose lists separate items with a blank line in Markdown and more paragraph spacing in the editor. Example:\n- First item\n\n- Second item\nThis preference applies to new lists. To change an existing list, place the cursor in it and choose Paragraph → Loose List Item."
+      },
+      "math": {
+        "title": "Math Formulas"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "Options",
         "reset": "Reset",
         "unbind": "Unbind"
-      }
+      },
+      "filterPlaceholder": "Filter shortcuts..."
     },
     "selectFont": "Select Font",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "Enable spell checking",
       "hideMarksForErrors": "Hide marks for spelling errors",
       "title": "Spell Checker"
+    },
+    "sidebarGroups": {
+      "workspace": "Workspace",
+      "appearanceAndMedia": "Appearance & Media",
+      "shortcuts": "Shortcuts"
     }
   },
   "about": {

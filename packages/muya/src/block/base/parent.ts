@@ -111,11 +111,30 @@ class Parent extends TreeNode {
         const source
             = typeof args[args.length - 1] === 'string' ? args.pop() : 'api';
 
-        (args as Parent[]).forEach((node) => {
-            node.parent = this;
-            const { domNode } = node;
-            this.domNode!.appendChild(domNode!);
-        });
+        const children = args as Parent[];
+        const viewportRenderer = this.muya.editor?.viewportRenderer;
+        if (children.length > 1) {
+            const fragment = document.createDocumentFragment();
+            for (const node of children) {
+                node.parent = this;
+                if (node.hasDeferredMath) {
+                    node.hasDeferredMath = false;
+                    viewportRenderer?.register(this, 'math');
+                }
+                fragment.appendChild(node.domNode!);
+            }
+            this.domNode!.appendChild(fragment);
+        }
+        else {
+            for (const node of children) {
+                node.parent = this;
+                if (node.hasDeferredMath) {
+                    node.hasDeferredMath = false;
+                    viewportRenderer?.register(this, 'math');
+                }
+                this.domNode!.appendChild(node.domNode!);
+            }
+        }
 
         this.children.append(...(args as Parent[]));
 

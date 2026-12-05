@@ -466,7 +466,7 @@
         "zoom": "확대/축소"
       },
       "startup": {
-        "title": "시작",
+        "title": "시작 및 창",
         "layoutOptions": "레이아웃 옵션",
         "startupFilesFolders": "시작 파일/폴더",
         "restorePreviousState": "이전 편집기 상태 복원",
@@ -486,7 +486,7 @@
         "recheck": "다시 확인"
       },
       "sidebar": {
-        "title": "사이드바",
+        "title": "사이드바 및 파일 트리",
         "wrapTextInToc": "목차에서 텍스트 줄바꿈",
         "showOpenedFiles": "열린 파일 표시",
         "autoReveal": "사이드바에서 활성 파일 표시",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "인터페이스 및 언어"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "따옴표 자동 닫기"
       },
       "fileRepresentation": {
-        "title": "파일 표현",
+        "title": "파일 형식 및 인코딩",
         "tabWidth": "탭 너비",
         "lineSeparator": "줄 구분자",
         "defaultEncoding": "기본 인코딩",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "코드 블록 줄바꿈",
         "sourceCodeLineNumbers": "소스 코드 모드에서 줄 번호 표시"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "레이아웃 및 표시",
+        "openTheme": "문서 테마 열기"
+      },
+      "assistance": {
+        "title": "편집 보조"
+      },
+      "codeAndSource": {
+        "title": "코드 블록 및 소스 모드"
+      }
     },
     "image": {
       "title": "이미지",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "마크다운",
       "extensions": {
-        "title": "확장",
+        "title": "구문 확장",
         "superSubScript": "위/아래 첨자",
         "footnote": "각주",
         "footnoteNotes": "각주 노트",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "순서 목록 구분자",
         "preferLooseListItem": "느슨한 목록 항목 선호",
-        "title": "목록",
+        "title": "목록 및 메타데이터",
         "looseListItemDescription": "느슨한 목록은 Markdown 항목 사이에 빈 줄을 넣고 편집기에서 문단 간격을 넓힙니다. 예:\n- 첫 번째 항목\n\n- 두 번째 항목\n이 설정은 새 목록에 적용됩니다. 기존 목록은 커서를 목록 안에 놓고 단락 → 느슨한 목록 항목으로 전환하세요."
+      },
+      "math": {
+        "title": "수식"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "옵션",
         "reset": "재설정",
         "unbind": "바인딩 해제"
-      }
+      },
+      "filterPlaceholder": "단축키 필터..."
     },
     "selectFont": "글꼴 선택",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "맞춤법 검사 활성화",
       "hideMarksForErrors": "맞춤법 오류 표시 숨기기",
       "title": "맞춤법 검사기"
+    },
+    "sidebarGroups": {
+      "workspace": "작업 공간",
+      "appearanceAndMedia": "모양 및 미디어",
+      "shortcuts": "단축키"
     }
   },
   "about": {

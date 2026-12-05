@@ -20,6 +20,7 @@
       class="input"
       :class="{ error: invalidInput }"
       :placeholder="defaultValue"
+      :disabled="disable"
       size="small"
       clearable
       @input="handleInput"

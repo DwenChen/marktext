@@ -1735,6 +1735,7 @@ export class Muya {
 
     destroy() {
         this.editor.selection.clear();
+        this.editor.viewportRenderer.dispose();
         this.editor.scrollPage?.dispose();
         this.editor.jsonState.destroy();
         this.editor.inlineRenderer.resetDocumentCaches();

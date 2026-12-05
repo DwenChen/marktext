@@ -1,6 +1,7 @@
 import type { Muya } from '../../../muya';
 import type { IMathBlockState, IMathMeta } from '../../../state/types';
 import type { TBlockPath } from '../../types';
+import type MathPreview from './mathPreview';
 import Parent from '../../base/parent';
 import { ScrollPage } from '../../scrollPage';
 
@@ -24,7 +25,14 @@ class MathBlock extends Parent {
         mathBlock.appendAttachment(mathPreview);
         mathBlock.append(mathContainer);
 
+        if (muya.editor?.deferHeavyRender)
+            muya.editor.viewportRenderer?.register(mathBlock, 'math-block');
+
         return mathBlock;
+    }
+
+    hydrateHeavyRender() {
+        (this.attachments.head as MathPreview | null)?.hydrate();
     }
 
     override get path() {

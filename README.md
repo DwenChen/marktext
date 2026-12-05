@@ -10,23 +10,31 @@
 [![Windows build](https://github.com/DwenChen/marktext/actions/workflows/windows-preview.yml/badge.svg)](https://github.com/DwenChen/marktext/actions/workflows/windows-preview.yml)
 [![License](https://img.shields.io/github/license/DwenChen/marktext)](LICENSE)
 
-当前版本 **1.4.0** · **Windows x64** · [完整更新说明](docs/releases/v1.4.0.md) · [问题反馈](https://github.com/DwenChen/marktext/issues)
+当前版本 **1.5.0** · **Windows x64** · [完整更新说明](docs/releases/v1.5.0.md) · [问题反馈](https://github.com/DwenChen/marktext/issues)
 
 ## 下载与运行
 
 | 发行文件                                                                                                           | 使用方式                            |
 | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| [Windows 安装程序](https://github.com/DwenChen/marktext/releases/download/v1.4.0/marktext-win-x64-1.4.0-setup.exe) | 运行安装向导，可选择安装目录        |
-| [免安装 ZIP](https://github.com/DwenChen/marktext/releases/download/v1.4.0/marktext-win-x64-1.4.0.zip)             | 解压到独立目录后运行 `marktext.exe` |
+| [Windows 安装程序](https://github.com/DwenChen/marktext/releases/download/v1.5.0/marktext-win-x64-1.5.0-setup.exe) | 运行安装向导，可选择安装目录        |
+| [免安装 ZIP](https://github.com/DwenChen/marktext/releases/download/v1.5.0/marktext-win-x64-1.5.0.zip)             | 解压到独立目录后运行 `marktext.exe` |
 
-[Release 页面](https://github.com/DwenChen/marktext/releases/tag/v1.4.0)同时提供 `SHA256SUMS.txt` 与 `build-info.json`，记录下载摘要、源代码提交和云端构建地址。安装程序和 ZIP 均由 GitHub Actions 在 Windows 环境构建。
+[Release 页面](https://github.com/DwenChen/marktext/releases/tag/v1.5.0)同时提供 `SHA256SUMS.txt` 与 `build-info.json`，记录下载摘要、源代码提交和云端构建地址。安装程序和 ZIP 均由 GitHub Actions 在 Windows 环境构建。
 
 免安装版如需随目录携带配置，可在可执行文件同级新建 **marktext-user-data** 文件夹，再启动软件。
 
 ```powershell
-Get-FileHash .\marktext-win-x64-1.4.0-setup.exe -Algorithm SHA256
-Get-FileHash .\marktext-win-x64-1.4.0.zip -Algorithm SHA256
+Get-FileHash .\marktext-win-x64-1.5.0-setup.exe -Algorithm SHA256
+Get-FileHash .\marktext-win-x64-1.5.0.zip -Algorithm SHA256
 ```
+
+## 1.5.0：大文档与公式渲染性能优化及设置页重构
+
+针对包含大量数学公式、图表、代码块与图片的长文档全面重构编辑器渲染策略，并重组设置页菜单与选项结构：
+
+- **视口懒水合与离屏卸载**：超长文档仅同步渲染首屏窗口内区块，离屏数学公式、数学块、图表、HTML 块与代码块按视口可见性分帧水合；滚动远离视口时保留测量高度卸载冗余 DOM，点击或光标移动自动同步水合。
+- **KaTeX 与重元素渲染减负**：消除 KaTeX 的 VNode 往返解析与隐藏 MathML DOM，引入 2,000 条上限的 LRU 字符串缓存；合并批处理 DOM 挂载并启用 `content-visibility: auto`、图片异步解码懒加载及桌面端滚动/大纲节流，大幅降低启动耗时、滚动卡顿与内存峰值。
+- **设置页重构与选项整合**：侧边栏归为「工作区与编辑」「外观与媒体」「快捷方式」三组，消除零散「杂项」分区，独立拆分「数学公式」与「代码与源码模式」分组，新增快捷键筛选与搜索定位高亮，并修复部分配置项搜索跳转偏差。
 
 ## 1.4.0：复杂文档 PDF、HTML 与 PNG 导出保真优化
 

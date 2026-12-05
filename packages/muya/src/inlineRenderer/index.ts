@@ -75,6 +75,7 @@ class InlineRenderer {
         if (block.isParent())
             debug.error('Patch can only handle content block');
 
+        this.renderer.didDeferMath = false;
         const tokens = this._tokenizer(block, highlights);
         const html = this.renderer.output(
             tokens,
@@ -82,6 +83,18 @@ class InlineRenderer {
             cursor && cursor.block === block ? cursor : {},
         );
         domNode!.innerHTML = html;
+
+        const viewportRenderer = this.muya.editor?.viewportRenderer;
+        if (this.renderer.didDeferMath) {
+            this.renderer.didDeferMath = false;
+            if (block.parent)
+                viewportRenderer?.register(block.parent, 'math');
+            else
+                block.hasDeferredMath = true;
+        }
+        else if (block.parent && !this.renderer.deferMath) {
+            viewportRenderer?.markHydrated(block.parent, 'math');
+        }
     }
 
     // Reference definitions (`[ref]: url`) live in their own paragraphs, so

@@ -15,6 +15,7 @@ class DiagramPreview extends Parent {
     private _type: string;
     private _cancelFinalize: (() => void) | null = null;
     private _disposed = false;
+    private _deferred = false;
     private _clickSubscription: Subscription | undefined;
     static override blockName = 'diagram-preview';
 
@@ -41,7 +42,15 @@ class DiagramPreview extends Parent {
         };
         this.createDomNode();
         this._attachDOMEvents();
-        this.update();
+        if (muya.editor?.deferHeavyRender) {
+            this._deferred = true;
+            this.domNode!.classList.add('mu-diagram-pending');
+            if (this._code)
+                this.domNode!.innerHTML = `<div class="${CLASS_NAMES.MU_EMPTY}">${muya.i18n.t('Loading...')}</div>`;
+        }
+        else {
+            this.update();
+        }
     }
 
     override getState(): TState {
@@ -72,9 +81,19 @@ class DiagramPreview extends Parent {
         cursorBlock?.setCursor(0, 0);
     }
 
+    hydrate() {
+        if (!this._deferred || this._disposed)
+            return;
+        this._deferred = false;
+        this.domNode?.classList.remove('mu-diagram-pending');
+        void this.update();
+    }
+
     async update(code = this._code) {
         if (this._disposed)
             return;
+        this._deferred = false;
+        this.domNode?.classList.remove('mu-diagram-pending');
         const { i18n } = this.muya;
         if (this._code !== code)
             this._code = code;

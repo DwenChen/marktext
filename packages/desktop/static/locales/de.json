@@ -466,7 +466,7 @@
         "zoom": "Zoom"
       },
       "startup": {
-        "title": "Start",
+        "title": "Start & Fenster",
         "layoutOptions": "Layout-Optionen",
         "startupFilesFolders": "Startdateien/-ordner",
         "restorePreviousState": "Vorherigen Editorzustand wiederherstellen",
@@ -486,7 +486,7 @@
         "recheck": "Erneut prüfen"
       },
       "sidebar": {
-        "title": "Seitenleiste",
+        "title": "Seitenleiste & Dateibaum",
         "wrapTextInToc": "Text im Inhaltsverzeichnis umbrechen",
         "showOpenedFiles": "Geöffnete Dateien anzeigen",
         "autoReveal": "Aktive Datei in der Seitenleiste anzeigen",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "Oberfläche & Sprache"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "Anführungszeichen automatisch schließen"
       },
       "fileRepresentation": {
-        "title": "Dateidarstellung",
+        "title": "Dateiformat & Kodierung",
         "tabWidth": "Tab-Breite",
         "lineSeparator": "Zeilentrenner",
         "defaultEncoding": "Standard-Kodierung",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "Code-Blöcke umbrechen",
         "sourceCodeLineNumbers": "Zeilennummern im Quellcode-Modus anzeigen"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "Layout & Darstellung",
+        "openTheme": "Dokumentthema öffnen"
+      },
+      "assistance": {
+        "title": "Eingabehilfen"
+      },
+      "codeAndSource": {
+        "title": "Codeblöcke & Quellcode-Modus"
+      }
     },
     "image": {
       "title": "Bild",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "Erweiterungen",
+        "title": "Syntax-Erweiterungen",
         "superSubScript": "Hoch-/Tiefgestellt",
         "footnote": "Fußnote",
         "footnoteNotes": "Fußnoten",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "Nummerierte Liste Trennzeichen",
         "preferLooseListItem": "Lockere Listenelemente bevorzugen",
-        "title": "Listen",
+        "title": "Listen & Metadaten",
         "looseListItemDescription": "Lockere Listen trennen Elemente in Markdown durch eine Leerzeile und zeigen im Editor größere Absatzabstände. Beispiel:\n- Erstes Element\n\n- Zweites Element\nDiese Einstellung gilt für neue Listen. Für bestehende Listen den Cursor in die Liste setzen und Absatz → Lockeres Listenelement wählen."
+      },
+      "math": {
+        "title": "Mathematische Formeln"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "Optionen",
         "reset": "Zurücksetzen",
         "unbind": "Aufheben"
-      }
+      },
+      "filterPlaceholder": "Tastenkürzel filtern..."
     },
     "selectFont": "Schrift auswählen",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "Rechtschreibprüfung aktivieren",
       "hideMarksForErrors": "Markierungen für Rechtschreibfehler ausblenden",
       "title": "Rechtschreibprüfung"
+    },
+    "sidebarGroups": {
+      "workspace": "Arbeitsbereich",
+      "appearanceAndMedia": "Darstellung & Medien",
+      "shortcuts": "Tastenkürzel"
     }
   },
   "about": {

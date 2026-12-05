@@ -1,7 +1,6 @@
 import type Format from '../../block/base/format';
 import type { CodeEmojiMathToken, ISyntaxRenderOptions, Token } from '../types';
 import type Renderer from './index';
-import katex from 'katex';
 import { CLASS_NAMES } from '../../config';
 import { htmlToVNode } from '../../utils/snabbdom';
 import 'katex/dist/contrib/mhchem.mjs';
@@ -94,21 +93,31 @@ export default function inlineMath(this: Renderer, {
     // Inline math errors stay compact to keep the surrounding text baseline
     // (#4100, inline-math-align); surface the parse reason via the title.
     let errorTitle = '';
-    if (loadMathMap.has(key)) {
-        mathVnode = loadMathMap.get(key);
+
+    if (this.deferMath) {
+        this.didDeferMath = true;
+        previewSelector += '.mu-math-pending';
     }
     else {
-        try {
-            const html = katex.renderToString(math, {
-                displayMode,
-            });
-            mathVnode = htmlToVNode(html);
-            loadMathMap.set(key, mathVnode);
+        const cached = loadMathMap.get(key);
+        if (typeof cached === 'string') {
+            loadMathMap.delete(key);
+            loadMathMap.set(key, cached);
+            mathVnode = this.pushRawHtmlSlot(cached) ?? htmlToVNode(cached);
         }
-        catch (err) {
-            mathVnode = `<${i18n.t('Invalid Mathematical Formula')}>`;
-            previewSelector += `.${CLASS_NAMES.MU_MATH_ERROR}`;
-            errorTitle = err instanceof Error ? err.message : '';
+        else if (cached !== undefined) {
+            mathVnode = cached;
+        }
+        else {
+            const { html, isError, errorMessage } = this.renderMathHtml(math, displayMode, type);
+            if (isError) {
+                mathVnode = `<${i18n.t('Invalid Mathematical Formula')}>`;
+                previewSelector += `.${CLASS_NAMES.MU_MATH_ERROR}`;
+                errorTitle = errorMessage;
+            }
+            else {
+                mathVnode = this.pushRawHtmlSlot(html) ?? htmlToVNode(html);
+            }
         }
     }
 

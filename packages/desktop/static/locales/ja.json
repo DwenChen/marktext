@@ -466,7 +466,7 @@
         "zoom": "ズーム"
       },
       "startup": {
-        "title": "起動",
+        "title": "起動とウィンドウ",
         "layoutOptions": "レイアウトオプション",
         "startupFilesFolders": "起動時のファイル/フォルダー",
         "restorePreviousState": "前回のエディター状態を復元",
@@ -486,7 +486,7 @@
         "recheck": "再検出"
       },
       "sidebar": {
-        "title": "サイドバー",
+        "title": "サイドバーとファイルツリー",
         "wrapTextInToc": "目次でテキストを折り返し",
         "showOpenedFiles": "開いているファイルを表示",
         "autoReveal": "サイドバーで現在のファイルを表示",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "インターフェースと言語"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "引用符を自動で閉じる"
       },
       "fileRepresentation": {
-        "title": "ファイルの表示形式",
+        "title": "ファイル形式とエンコーディング",
         "tabWidth": "タブ幅",
         "lineSeparator": "行区切り文字",
         "defaultEncoding": "デフォルトエンコーディング",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "コードブロックを折り返し",
         "sourceCodeLineNumbers": "ソースコードモードで行番号を表示"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "レイアウトと表示",
+        "openTheme": "ドキュメントテーマを開く"
+      },
+      "assistance": {
+        "title": "編集アシスト"
+      },
+      "codeAndSource": {
+        "title": "コードブロックとソースモード"
+      }
     },
     "image": {
       "title": "画像",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "拡張機能",
+        "title": "構文拡張",
         "superSubScript": "上付き/下付き文字",
         "footnote": "脚注",
         "footnoteNotes": "脚注",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "番号付きリスト区切り文字",
         "preferLooseListItem": "ルーズリスト項目を優先",
-        "title": "リスト",
+        "title": "リストとメタデータ",
         "looseListItemDescription": "ルーズリストは Markdown の項目間に空行を入れ、エディターでも段落の間隔を広げます。例：\n- 最初の項目\n\n- 次の項目\nこの設定は新しいリストに適用されます。既存のリストはカーソルを置いて「段落 → ルーズリスト項目」で切り替えます。"
+      },
+      "math": {
+        "title": "数式"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "オプション",
         "reset": "リセット",
         "unbind": "バインド解除"
-      }
+      },
+      "filterPlaceholder": "ショートカットを検索..."
     },
     "selectFont": "フォントの選択",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "スペルチェックを有効",
       "hideMarksForErrors": "スペルエラーのマークを隠す",
       "title": "スペルチェック"
+    },
+    "sidebarGroups": {
+      "workspace": "ワークスペース",
+      "appearanceAndMedia": "外観とメディア",
+      "shortcuts": "ショートカット"
     }
   },
   "about": {

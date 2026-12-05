@@ -26,6 +26,7 @@
       v-model="selectValue"
       :min="min"
       :max="max"
+      :disabled="disable"
       :format-tooltip="(value: number) => value + (unit ? unit : '')"
       :step="step"
       @change="select"

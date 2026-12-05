@@ -54,6 +54,13 @@ class CodeBlock extends Parent {
         // .mu-code's overflow (hidden/auto) does not clip the left-side gutter.
         // The pre already has position:relative and padding-left:2.5em for this.
         const lnWrapper = (code as { lineNumbersWrapper?: HTMLElement | null }).lineNumbersWrapper;
+        if (muya.editor?.deferHeavyRender) {
+            if (lnWrapper)
+                codeBlock.domNode!.appendChild(lnWrapper);
+            muya.editor.viewportRenderer?.register(codeBlock, 'code-block');
+            return codeBlock;
+        }
+
         if (lnWrapper) {
             codeBlock.domNode!.appendChild(lnWrapper);
             // The gutter fills from CodeBlockContent.update(), a no-op until the
@@ -72,6 +79,38 @@ class CodeBlock extends Parent {
         }
 
         return codeBlock;
+    }
+
+    hydrateHeavyRender() {
+        const { lang } = this.meta;
+        if (lang)
+            this._applyLanguageHighlight(lang);
+        else
+            this.lastContentInDescendant()?.update();
+    }
+
+    private _applyLanguageHighlight(value: string) {
+        const rerenderIfGrammarChanged = () => {
+            const grammar = renderedGrammarFor(this.meta.lang ?? '');
+            if (grammar === this._renderedGrammar)
+                return;
+
+            this._renderedGrammar = grammar;
+            this.lastContentInDescendant()?.update();
+        };
+
+        const language = firstWordOfInfo(value);
+        if (!language) {
+            rerenderIfGrammarChanged();
+            return;
+        }
+
+        loadLanguage(language)
+            .then(rerenderIfGrammarChanged)
+            .catch((err) => {
+                debug.warn(err);
+                rerenderIfGrammarChanged();
+            });
     }
 
     get lang() {
@@ -110,29 +149,7 @@ class CodeBlock extends Parent {
         // language input calls this setter on every keystroke, so typing a name
         // Prism does not have walks a run of unknown prefixes that must render
         // once, not once each.
-        const rerenderIfGrammarChanged = () => {
-            const grammar = renderedGrammarFor(this.meta.lang ?? '');
-            if (grammar === this._renderedGrammar)
-                return;
-
-            this._renderedGrammar = grammar;
-            this.lastContentInDescendant()?.update();
-        };
-
-        // `value` is the full info string; load Prism for its first word only.
-        const language = firstWordOfInfo(value);
-        if (!language) {
-            rerenderIfGrammarChanged();
-
-            return;
-        }
-
-        loadLanguage(language)
-            .then(rerenderIfGrammarChanged)
-            .catch((err) => {
-                debug.warn(err);
-                rerenderIfGrammarChanged();
-            });
+        this._applyLanguageHighlight(value);
     }
 
     override get path(): TBlockPath {

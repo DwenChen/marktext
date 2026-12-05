@@ -14,6 +14,7 @@ const debug = logger('mathPreview:');
 class MathPreview extends Parent {
     private _math: string;
     private _clickSubscription: Subscription | undefined;
+    private _deferred = false;
 
     static override blockName = 'math-preview';
 
@@ -39,7 +40,13 @@ class MathPreview extends Parent {
         };
         this.createDomNode();
         this._attachDOMEvents();
-        this.update();
+        if (muya.editor?.deferHeavyRender) {
+            this._deferred = true;
+            this.domNode!.classList.add('mu-math-pending');
+        }
+        else {
+            this.update();
+        }
     }
 
     override getState(): TState {
@@ -64,22 +71,49 @@ class MathPreview extends Parent {
         cursorBlock?.setCursor(0, 0);
     }
 
+    hydrate() {
+        if (!this._deferred || this.disposed)
+            return;
+        this._deferred = false;
+        this.domNode?.classList.remove('mu-math-pending');
+        this.update();
+    }
+
     update(math = this._math) {
         if (this._math !== math)
             this._math = math;
 
+        this._deferred = false;
+        this.domNode?.classList.remove('mu-math-pending');
         const { i18n } = this.muya;
 
         if (math) {
-            try {
-                const html = katex.renderToString(math, {
-                    displayMode: true,
-                });
-                this.domNode!.innerHTML = html;
+            const renderer = this.muya.editor?.inlineRenderer?.renderer;
+            if (renderer) {
+                const { html, isError, errorMessage } = renderer.renderMathHtml(
+                    math,
+                    true,
+                    'math_block',
+                );
+                if (isError) {
+                    const message = errorMessage || i18n.t('Invalid Mathematical Formula');
+                    this.domNode!.innerHTML = `<div class="${CLASS_NAMES.MU_MATH_ERROR}">${escapeHTML(message)}</div>`;
+                }
+                else {
+                    this.domNode!.innerHTML = html;
+                }
             }
-            catch (err) {
-                const message = err instanceof Error ? err.message : i18n.t('Invalid Mathematical Formula');
-                this.domNode!.innerHTML = `<div class="${CLASS_NAMES.MU_MATH_ERROR}">${escapeHTML(message)}</div>`;
+            else {
+                try {
+                    this.domNode!.innerHTML = katex.renderToString(math, {
+                        displayMode: true,
+                        output: 'html',
+                    });
+                }
+                catch (err) {
+                    const message = err instanceof Error ? err.message : i18n.t('Invalid Mathematical Formula');
+                    this.domNode!.innerHTML = `<div class="${CLASS_NAMES.MU_MATH_ERROR}">${escapeHTML(message)}</div>`;
+                }
             }
         }
         else {

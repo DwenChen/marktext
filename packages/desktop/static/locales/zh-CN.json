@@ -466,7 +466,7 @@
         "zoom": "缩放"
       },
       "startup": {
-        "title": "启动",
+        "title": "启动与窗口",
         "layoutOptions": "布局选项",
         "startupFilesFolders": "启动文件/文件夹",
         "restorePreviousState": "恢复上次编辑器状态",
@@ -486,7 +486,7 @@
         "recheck": "重新检测"
       },
       "sidebar": {
-        "title": "侧边栏",
+        "title": "侧边栏与文件树",
         "wrapTextInToc": "在目录中换行文本",
         "showOpenedFiles": "显示已打开文件",
         "autoReveal": "在侧边栏中定位当前文件",
@@ -529,6 +529,9 @@
         "system": "跟随系统（默认）",
         "light": "浅色",
         "dark": "深色"
+      },
+      "interface": {
+        "title": "界面与语言"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "自动关闭引号"
       },
       "fileRepresentation": {
-        "title": "文件表示",
+        "title": "文件格式与编码",
         "tabWidth": "制表符宽度",
         "lineSeparator": "行分隔符",
         "defaultEncoding": "默认文件编码",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "换行代码块",
         "sourceCodeLineNumbers": "在源码模式中显示行号"
       },
-      "resizeSidebar": "调整侧边栏宽度"
+      "resizeSidebar": "调整侧边栏宽度",
+      "layout": {
+        "title": "排版与显示",
+        "openTheme": "前往文档主题"
+      },
+      "assistance": {
+        "title": "编辑辅助"
+      },
+      "codeAndSource": {
+        "title": "代码块与源码模式"
+      }
     },
     "image": {
       "title": "图片",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "扩展",
+        "title": "语法扩展",
         "superSubScript": "上标/下标",
         "footnote": "脚注",
         "footnoteNotes": "脚注注释",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "有序列表分隔符",
         "preferLooseListItem": "首选宽松列表项",
-        "title": "列表",
+        "title": "列表与元数据",
         "looseListItemDescription": "宽松列表在 Markdown 的列表项之间保留空行，并在编辑器中显示更大的段落间距。例如：\n- 第一项\n\n- 第二项\n此偏好只影响新建列表。要切换已有列表，请把光标放入列表，再选择“段落 → 宽松列表项”。"
+      },
+      "math": {
+        "title": "数学公式"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "选项",
         "reset": "重置",
         "unbind": "解绑"
-      }
+      },
+      "filterPlaceholder": "搜索快捷键或命令..."
     },
     "selectFont": "选择字体",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "启用拼写检查",
       "hideMarksForErrors": "隐藏拼写错误标记",
       "title": "拼写检查器"
+    },
+    "sidebarGroups": {
+      "workspace": "基础与工作区",
+      "appearanceAndMedia": "外观与媒体",
+      "shortcuts": "快捷操作"
     }
   },
   "about": {

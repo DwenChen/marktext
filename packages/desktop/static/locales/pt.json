@@ -466,7 +466,7 @@
         "zoom": "Zoom"
       },
       "startup": {
-        "title": "Inicialização",
+        "title": "Inicialização e janelas",
         "layoutOptions": "Opções de layout",
         "startupFilesFolders": "Arquivos/pastas de inicialização",
         "restorePreviousState": "Restaurar estado anterior do editor",
@@ -486,7 +486,7 @@
         "recheck": "Verificar novamente"
       },
       "sidebar": {
-        "title": "Barra Lateral",
+        "title": "Barra lateral e arquivos",
         "wrapTextInToc": "Quebrar texto no índice",
         "showOpenedFiles": "Mostrar arquivos abertos",
         "autoReveal": "Mostrar o arquivo ativo na barra lateral",
@@ -529,6 +529,9 @@
         "system": "Follow system",
         "light": "Light",
         "dark": "Dark"
+      },
+      "interface": {
+        "title": "Interface e idioma"
       }
     },
     "editor": {
@@ -558,7 +561,7 @@
         "autoCloseQuotes": "Fechar aspas automaticamente"
       },
       "fileRepresentation": {
-        "title": "Representação de Arquivo",
+        "title": "Formato de arquivo e codificação",
         "tabWidth": "Largura da tabulação",
         "lineSeparator": "Separador de linha",
         "defaultEncoding": "Codificação padrão",
@@ -590,7 +593,17 @@
         "wrapCodeBlocks": "Quebrar blocos de código",
         "sourceCodeLineNumbers": "Mostrar números de linha no modo código fonte"
       },
-      "resizeSidebar": "Resize sidebar"
+      "resizeSidebar": "Resize sidebar",
+      "layout": {
+        "title": "Layout e exibição",
+        "openTheme": "Abrir tema do documento"
+      },
+      "assistance": {
+        "title": "Assistência de edição"
+      },
+      "codeAndSource": {
+        "title": "Blocos de código e modo fonte"
+      }
     },
     "image": {
       "title": "Imagem",
@@ -655,7 +668,7 @@
     "markdown": {
       "title": "Markdown",
       "extensions": {
-        "title": "Extensões",
+        "title": "Extensões de sintaxe",
         "superSubScript": "Super/Sub script",
         "footnote": "Nota de rodapé",
         "footnoteNotes": "Notas de rodapé",
@@ -702,8 +715,11 @@
         },
         "orderListDelimiter": "Delimitador de lista ordenada",
         "preferLooseListItem": "Preferir itens de lista soltos",
-        "title": "Listas",
+        "title": "Listas e metadados",
         "looseListItemDescription": "Listas soltas separam os itens com uma linha em branco no Markdown e maior espaçamento no editor. Exemplo:\n- Primeiro item\n\n- Segundo item\nEsta preferência vale para listas novas. Para alterar uma lista existente, coloque o cursor nela e escolha Parágrafo → Item de Lista Solta."
+      },
+      "math": {
+        "title": "Fórmulas matemáticas"
       }
     },
     "theme": {
@@ -749,7 +765,8 @@
         "options": "Opções",
         "reset": "Resetar",
         "unbind": "Desvincular"
-      }
+      },
+      "filterPlaceholder": "Filtrar atajos..."
     },
     "selectFont": "Selecionar Fonte",
     "spellchecker": {
@@ -767,6 +784,11 @@
       "enableSpellChecking": "Habilitar verificação ortográfica",
       "hideMarksForErrors": "Ocultar marcas para erros ortográficos",
       "title": "Corretor Ortográfico"
+    },
+    "sidebarGroups": {
+      "workspace": "Espaço de trabalho",
+      "appearanceAndMedia": "Aparência e mídia",
+      "shortcuts": "Atalhos"
     }
   },
   "about": {

@@ -43,6 +43,8 @@ export default function loadImageAsync(
                     return;
                 const imageText: HTMLElement | null = document.querySelector(`#${id}`);
                 const img = document.createElement('img');
+                img.decoding = 'async';
+                img.loading = 'lazy';
                 img.src = url;
 
                 const NUM_REG = /^\d+$/;

@@ -1,6 +1,7 @@
 import type { Muya } from '../../../muya';
 import type { IHtmlBlockState } from '../../../state/types';
 import type { TBlockPath } from '../../types';
+import type HTMLPreview from './htmlPreview';
 import { CLASS_NAMES } from '../../../config';
 import Parent from '../../base/parent';
 import { ScrollPage } from '../../scrollPage';
@@ -23,7 +24,14 @@ class HTMLBlock extends Parent {
         htmlBlock.appendAttachment(htmlPreview);
         htmlBlock.append(htmlContainer);
 
+        if (muya.editor?.deferHeavyRender)
+            muya.editor.viewportRenderer?.register(htmlBlock, 'html-block');
+
         return htmlBlock;
+    }
+
+    hydrateHeavyRender() {
+        (this.attachments.head as HTMLPreview | null)?.hydrate();
     }
 
     override get path() {
